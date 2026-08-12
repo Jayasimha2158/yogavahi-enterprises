@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | Yogavahi Enterprises</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="top-header">
+    <div class="container flex-end">
+      <a href="javascript:void(0)" onclick="openWishlist()"><i class="far fa-heart"></i> Wishlist (<span id="wish-count">0</span>)</a>
+      <a id="auth-link" href="login.html"><i class="far fa-user"></i> Log In / Register</a>
+    </div>
+  </div>
+  <header class="main-header">
+    <div class="container header-grid">
+      <div class="logo-area"><a href="index.html"><img src="logo.png" alt="Yogavahi Logo" class="enlarged-logo"></a></div>
+      <div class="search-section">
+        <div class="search-box-combined">
+          <select class="header-select" id="main-cat" onchange="populateSubcategories()">
+            <option value="">All Categories</option>
+            <option value="Human Health">Human Health</option>
+            <option value="Organic Farming">Organic Farming</option>
+            <option value="Personal Care">Personal Care</option>
+            <option value="Cattle Feed">Cattle Feed</option>
+          </select>
+          <select class="header-select" id="sub-cat"><option value="">All Subcategories</option></select>
+          <input type="text" id="search-input" placeholder="Search for Ayurvedic products..." class="search-input">
+          <button class="search-btn" onclick="searchProducts()"><i class="fa fa-search"></i></button>
+        </div>
+      </div>
+      <div class="cart-box" onclick="window.location.href='cart.html'">
+        <i class="fa fa-shopping-cart"></i>
+        <span>Cart (<span id="cart-count">0</span>)</span>
+      </div>
+    </div>
+  </header>
+  <nav class="nav-bar">
+    <div class="container">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section class="container section-margin">
+    <div class="section-title"><h2>Product <span>Catalog</span></h2><div class="accent-line"></div></div>
+    <div class="product-filters">
+      <div class="filter-card">
+        <h4>Category</h4>
+        <button onclick="filterByCategory('')">All</button>
+        <button onclick="filterByCategory('Human Health')">Human Health</button>
+        <button onclick="filterByCategory('Personal Care')">Personal Care</button>
+        <button onclick="filterByCategory('Organic Farming')">Organic Farming</button>
+        <button onclick="filterByCategory('Cattle Feed')">Cattle Feed</button>
+      </div>
+      <div class="filter-card">
+        <h4>Price</h4>
+        <button onclick="filterByPrice('low')">Low to High</button>
+        <button onclick="filterByPrice('high')">High to Low</button>
+      </div>
+    </div>
+    <div class="product-grid" id="product-container"></div>
+  </section>
+  <div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header"><h3>Your Cart</h3><span class="close-cart" onclick="toggleCart()">&times;</span></div>
+    <div id="cart-items-list"></div>
+    <div class="cart-footer"><h4>Total: ₹<span id="cart-total-price">0</span></h4><button class="checkout-btn" onclick="window.location.href='cart.html'">View Cart</button></div>
+  </div>
+  <div id="wishlist-modal" class="modal"><div class="modal-content"><span class="close" onclick="closeWishlist()">&times;</span><h2>Your Wishlist</h2><div id="wishlist-items-list"></div><button class="checkout-btn" onclick="window.location.href='cart.html'; closeWishlist()">View Cart</button></div></div>
+  <footer class="footer"><div class="container footer-grid"><div class="footer-col"><img src="logo.png" class="footer-logo"><p>Yogavahi Enterprises, Satara, Maharashtra.</p></div><div class="footer-col"><h4>Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="products.html">Products</a></li><li><a href="contact.html">Contact</a></li></ul></div><div class="footer-col"><h4>Support</h4><p>Customer care, order tracking and product help.</p></div><div class="footer-col"><h4>Newsletter</h4><div class="news-form"><input type="email" placeholder="Your Email"><button>Subscribe</button></div></div></div><div class="bottom-bar"><div class="container"><p>Copyright © 2024 Yogavahi Enterprises. All Rights Reserved.</p></div></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

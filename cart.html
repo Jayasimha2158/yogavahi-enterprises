@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | Yogavahi Enterprises</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="top-header">
+    <div class="container flex-end">
+      <a href="javascript:void(0)" onclick="openWishlist()"><i class="far fa-heart"></i> Wishlist (<span id="wish-count">0</span>)</a>
+      <a id="auth-link" href="login.html"><i class="far fa-user"></i> Log In / Register</a>
+    </div>
+  </div>
+  <header class="main-header">
+    <div class="container header-grid">
+      <div class="logo-area"><a href="index.html"><img src="logo.png" alt="Yogavahi Logo" class="enlarged-logo"></a></div>
+      <div class="cart-page-header">
+        <h2>Your Shopping Cart</h2>
+        <p>Review items below and continue to checkout when you are ready.</p>
+      </div>
+    </div>
+  </header>
+  <section class="container section-margin">
+    <div class="cart-page-grid">
+      <div id="cart-items-list" class="cart-items-full"></div>
+      <aside class="cart-summary">
+        <h3>Order Summary</h3>
+        <p>Total items: <span id="cart-count">0</span></p>
+        <p>Subtotal: ₹<span id="cart-total-price">0</span></p>
+        <button class="checkout-btn" onclick="openPayment()">Proceed to Payment</button>
+      </aside>
+    </div>
+  </section>
+  <div id="payment-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closePayment()">&times;</span>
+      <h2>Select Payment Method</h2>
+      <div class="payment-options">
+        <label><input type="radio" name="pay" value="gpay" onchange="updatePaymentPreview()"> GPay</label>
+        <label><input type="radio" name="pay" value="phonepe" onchange="updatePaymentPreview()"> PhonePe</label>
+        <label><input type="radio" name="pay" value="paytm" onchange="updatePaymentPreview()"> Paytm</label>
+        <label><input type="radio" name="pay" value="netbanking" onchange="updatePaymentPreview()"> Net Banking</label>
+        <label><input type="radio" name="pay" value="cod" onchange="updatePaymentPreview()"> Cash on Delivery</label>
+      </div>
+      <div id="payment-preview" class="payment-preview"></div>
+      <div id="qr-code-area" class="qr-code-area"></div>
+      <button class="checkout-btn" onclick="startRazorpayCheckout()">Confirm Payment</button>
+    </div>
+  </div>
+  <div id="wishlist-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeWishlist()">&times;</span>
+      <h2>Your Wishlist</h2>
+      <div id="wishlist-items-list"></div>
+      <button class="checkout-btn" onclick="window.location.href='products.html'; closeWishlist()">Shop More</button>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><img src="logo.png" class="footer-logo"><p>Yogavahi Enterprises, Satara, Maharashtra.</p></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><p>Need help? Contact our support team.</p></div>
+      <div class="footer-col"><h4>Newsletter</h4><div class="news-form"><input type="email" placeholder="Your Email"><button>Subscribe</button></div></div>
+    </div>
+    <div class="bottom-bar"><div class="container"><p>Copyright © 2024 Yogavahi Enterprises. All Rights Reserved.</p></div></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

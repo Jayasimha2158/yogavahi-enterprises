@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Dhanwantari Distributors Pvt. Ltd.</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="top-header">
+        <div class="container flex-end">
+            <a href="javascript:void(0)" onclick="openWishlist()"><i class="far fa-heart"></i> Wishlist (<span id="wish-count">0</span>)</a>
+            <a id="auth-link" href="login.html"><i class="far fa-user"></i> Log In / Register</a>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container header-grid">
+            <div class="logo-area"><a href="index.html"><img src="logo.png" alt="Yogavahi Logo" class="enlarged-logo"></a></div>
+            <div class="search-section">
+                <div class="search-box-combined">
+                    <select class="header-select" id="main-cat" onchange="populateSubcategories()">
+                        <option value="">All Categories</option>
+                        <option value="Human Health">Human Health</option>
+                        <option value="Organic Farming">Organic Farming</option>
+                        <option value="Personal Care">Personal Care</option>
+                        <option value="Cattle Feed">Cattle Feed</option>
+                    </select>
+                    <select class="header-select" id="sub-cat"><option value="">All Subcategories</option></select>
+                    <input type="text" id="search-input" placeholder="Search products by name, category or subcategory..." class="search-input">
+                    <button class="search-btn" onclick="searchProducts()"><i class="fa fa-search"></i></button>
+                </div>
+            </div>
+            <div class="cart-box" onclick="toggleCart()"><i class="fa fa-shopping-cart"></i><span>Cart (<span id="cart-count">0</span>)</span></div>
+        </div>
+    </header>
+
+    <nav class="nav-bar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="container section-margin">
+        <div class="section-title">
+            <h2>About <span>Dhanwantari Distributors</span></h2>
+            <div class="accent-line"></div>
+        </div>
+        <div class="about-page-grid">
+            <div class="about-content-card">
+                <p>Welcome to Dhanwantari Distributors Pvt. Ltd – Mission Healthy India</p>
+                <p>Thanks for your love & belief in us.</p>
+                <p>It’s our huge gratification to celebrate the dawn of the 18th successive year. It’s all about taking a step back and refreshing the memories of the inspiration behind Dhanwantari Distributors Pvt. Ltd., which was established in 2008.</p>
+                <p>For over 18 years, Dhanwantari Distributors Pvt. Ltd. has been providing high-quality, economical Ayurvedic medicines and FMCG products trusted by people across India.</p>
+                <p>Business leaders MD. Prakash Khalate and MD. Shashikant Gulumkar joined hands with leading healthcare expert Dr. Ramesh Patil (M.D. Medicine) to create this venture.</p>
+                <p>Based on the five principles of Vision, Integrity, Opportunity, Freedom, and Success, the company has set its mission to create a Healthy India by providing the best Herbo-Nutritional products, along with Organic Agricultural products, Organic Animal Health products, and cosmetics.</p>
+                <p>Millions of our happy customers are enjoying versatile and cost-effective solutions.</p>
+                <p>The ultimate goal of the company is to lead the market with the finest Ayurvedic and herbal products. The company manufactures freeze-dried cow colostrum with its sister concern RPS Biotech Pvt. Ltd.</p>
+                <p>We distribute commissions strictly based on product sales volume, for which BV (Business Value Points) are assigned.</p>
+                <p>In DDPL, ID registration is completely free.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <img src="logo.png" class="footer-logo">
+                <p>Satara, Maharashtra, India.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <p>connect@dhanwantari.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

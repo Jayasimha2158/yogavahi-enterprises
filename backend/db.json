@@ -1,0 +1,330 @@
+{
+  "users": [
+    {
+      "id": "admin",
+      "username": "admin",
+      "password": "admin123",
+      "history": []
+    },
+    {
+      "id": "ePHYvLyJVKhFm_gTBy2bz",
+      "fullName": "Test User",
+      "email": "test+1786514470@example.com",
+      "password": "test123",
+      "history": []
+    },
+    {
+      "id": "Rq5c5OrqxSGaubRey5fD1",
+      "fullName": "Test User",
+      "email": "test+1786514741@example.com",
+      "password": "test123",
+      "history": [
+        {
+          "id": "ezZ594IMVza61smjC8rP2",
+          "userId": "Rq5c5OrqxSGaubRey5fD1",
+          "userEmail": "test+1786514741@example.com",
+          "fullName": "Test User",
+          "items": [
+            {
+              "id": "p1",
+              "name": "Herbal Immunity Syrup",
+              "price": 450
+            }
+          ],
+          "amount": 450,
+          "paymentMethod": "COD",
+          "paymentStatus": "Pending",
+          "createdAt": "2026-08-12T06:05:41.778Z",
+          "receipt": {
+            "createdAt": "2026-08-12T06:05:41.778Z",
+            "sent": false,
+            "info": "Email sending not configured. Receipt stored in DB.",
+            "sentAt": "2026-08-12T06:05:41.779Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "KyZ2O0DcfHovAJbXz7Zy5",
+      "fullName": "Auto Tester",
+      "email": "autotest+1786515058212@example.com",
+      "password": "test1234",
+      "history": []
+    },
+    {
+      "id": "v0Az3HCwysJcPRohRTh0T",
+      "fullName": "Auto Tester",
+      "email": "autotest+1786515222741@example.com",
+      "password": "Password123",
+      "history": [
+        {
+          "id": "OxTRKG8aMqUPcBrTOvucZ",
+          "userId": "v0Az3HCwysJcPRohRTh0T",
+          "userEmail": "autotest+1786515222741@example.com",
+          "fullName": "Auto Tester",
+          "items": [
+            {
+              "id": "p6",
+              "name": "Neem Face Wash",
+              "price": 180,
+              "category": "Personal Care",
+              "subcategory": "Skin Care",
+              "img": "https://picsum.photos/seed/neem/400/300"
+            }
+          ],
+          "amount": 180,
+          "paymentMethod": "Cash on Delivery",
+          "paymentStatus": "Pending",
+          "createdAt": "2026-08-12T06:14:03.389Z",
+          "receipt": {
+            "createdAt": "2026-08-12T06:14:03.389Z",
+            "sent": false,
+            "info": "Email sending not configured. Receipt stored in DB.",
+            "sentAt": "2026-08-12T06:14:03.397Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GGQENhABfnDPs-0Y8IwZk",
+      "fullName": "Tester",
+      "email": "autotest+1786515303797@example.com",
+      "password": "Password123",
+      "history": []
+    },
+    {
+      "id": "CIyZxA5iEXQbp_vsM__TW",
+      "fullName": "Auto Tester",
+      "email": "autotest+1786515314806@example.com",
+      "password": "Password123",
+      "history": []
+    },
+    {
+      "id": "ASbdHi6P8LvcYQqgBEFPw",
+      "fullName": "Auto Tester",
+      "email": "autotest+1786515414793@example.com",
+      "password": "Password123",
+      "history": []
+    },
+    {
+      "id": "OVN0Ewj9lVVKUTevZU5-W",
+      "fullName": "jaya",
+      "email": "simha2158@gmail.com",
+      "password": "jaya@123",
+      "history": []
+    }
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "name": "Herbal Immunity Syrup",
+      "price": 450,
+      "category": "Human Health",
+      "subcategory": "Immunity",
+      "img": "https://picsum.photos/seed/herbal1/400/300"
+    },
+    {
+      "id": "p2",
+      "name": "Aloe Vera Gel",
+      "price": 299,
+      "category": "Personal Care",
+      "subcategory": "Skin Care",
+      "img": "https://picsum.photos/seed/aloe/400/300"
+    },
+    {
+      "id": "p3",
+      "name": "Bio-Organic Fertilizer",
+      "price": 1200,
+      "category": "Organic Farming",
+      "subcategory": "Fertilizers",
+      "img": "https://picsum.photos/seed/fertilizer/400/300"
+    },
+    {
+      "id": "p4",
+      "name": "Cattle Growth Plus",
+      "price": 850,
+      "category": "Cattle Feed",
+      "subcategory": "Growth",
+      "img": "https://picsum.photos/seed/cattle1/400/300"
+    },
+    {
+      "id": "p5",
+      "name": "Ashwagandha Capsules",
+      "price": 550,
+      "category": "Human Health",
+      "subcategory": "Vitamins",
+      "img": "https://picsum.photos/seed/ashwagandha/400/300"
+    },
+    {
+      "id": "p6",
+      "name": "Neem Face Wash",
+      "price": 180,
+      "category": "Personal Care",
+      "subcategory": "Skin Care",
+      "img": "https://picsum.photos/seed/neem/400/300"
+    },
+    {
+      "id": "p7",
+      "name": "Crop Protector Spray",
+      "price": 600,
+      "category": "Organic Farming",
+      "subcategory": "Pest Control",
+      "img": "https://picsum.photos/seed/crop/400/300"
+    },
+    {
+      "id": "p8",
+      "name": "Calcium Feed Mix",
+      "price": 400,
+      "category": "Cattle Feed",
+      "subcategory": "Nutrition",
+      "img": "https://picsum.photos/seed/calciummix/400/300"
+    },
+    {
+      "id": "p9",
+      "name": "Digestive Herbal Tea",
+      "price": 350,
+      "category": "Human Health",
+      "subcategory": "Digestion",
+      "img": "https://picsum.photos/seed/tea/400/300"
+    },
+    {
+      "id": "p10",
+      "name": "Shikakai Shampoo",
+      "price": 250,
+      "category": "Personal Care",
+      "subcategory": "Hair Care",
+      "img": "https://picsum.photos/seed/shikakai/400/300"
+    },
+    {
+      "id": "p11",
+      "name": "Soil Enricher Powder",
+      "price": 950,
+      "category": "Organic Farming",
+      "subcategory": "Soil Care",
+      "img": "https://picsum.photos/seed/soil/400/300"
+    },
+    {
+      "id": "p12",
+      "name": "Milking Booster",
+      "price": 1100,
+      "category": "Cattle Feed",
+      "subcategory": "Dairy Health",
+      "img": "https://picsum.photos/seed/milk/400/300"
+    },
+    {
+      "id": "p13",
+      "name": "Tulsi Cough Drops",
+      "price": 120,
+      "category": "Human Health",
+      "subcategory": "Pain Relief",
+      "img": "https://picsum.photos/seed/tulsi/400/300"
+    },
+    {
+      "id": "p14",
+      "name": "Turmeric Beauty Soap",
+      "price": 90,
+      "category": "Personal Care",
+      "subcategory": "Bath & Body",
+      "img": "https://picsum.photos/seed/turmeric/400/300"
+    },
+    {
+      "id": "p15",
+      "name": "Pest Control Herbal",
+      "price": 450,
+      "category": "Organic Farming",
+      "subcategory": "Pest Control",
+      "img": "https://picsum.photos/seed/pest/400/300"
+    },
+    {
+      "id": "p16",
+      "name": "Energy Drink Powder",
+      "price": 500,
+      "category": "Human Health",
+      "subcategory": "Vitamins",
+      "img": "https://picsum.photos/seed/energy/400/300"
+    },
+    {
+      "id": "p17",
+      "name": "Rose Water Spray",
+      "price": 150,
+      "category": "Personal Care",
+      "subcategory": "Skin Care",
+      "img": "https://picsum.photos/seed/rose/400/300"
+    },
+    {
+      "id": "p18",
+      "name": "Fungal Cure Spray",
+      "price": 350,
+      "category": "Organic Farming",
+      "subcategory": "Seed Care",
+      "img": "https://picsum.photos/seed/fungal/400/300"
+    },
+    {
+      "id": "p19",
+      "name": "Nutri-Feed Block",
+      "price": 700,
+      "category": "Cattle Feed",
+      "subcategory": "Minerals",
+      "img": "https://picsum.photos/seed/feed/400/300"
+    },
+    {
+      "id": "p20",
+      "name": "Multivitamin Tablets",
+      "price": 900,
+      "category": "Human Health",
+      "subcategory": "Vitamins",
+      "img": "https://picsum.photos/seed/multivitamin/400/300"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ezZ594IMVza61smjC8rP2",
+      "userId": "Rq5c5OrqxSGaubRey5fD1",
+      "userEmail": "test+1786514741@example.com",
+      "fullName": "Test User",
+      "items": [
+        {
+          "id": "p1",
+          "name": "Herbal Immunity Syrup",
+          "price": 450
+        }
+      ],
+      "amount": 450,
+      "paymentMethod": "COD",
+      "paymentStatus": "Pending",
+      "createdAt": "2026-08-12T06:05:41.778Z",
+      "receipt": {
+        "createdAt": "2026-08-12T06:05:41.778Z",
+        "sent": false,
+        "info": "Email sending not configured. Receipt stored in DB.",
+        "sentAt": "2026-08-12T06:05:41.779Z"
+      }
+    },
+    {
+      "id": "OxTRKG8aMqUPcBrTOvucZ",
+      "userId": "v0Az3HCwysJcPRohRTh0T",
+      "userEmail": "autotest+1786515222741@example.com",
+      "fullName": "Auto Tester",
+      "items": [
+        {
+          "id": "p6",
+          "name": "Neem Face Wash",
+          "price": 180,
+          "category": "Personal Care",
+          "subcategory": "Skin Care",
+          "img": "https://picsum.photos/seed/neem/400/300"
+        }
+      ],
+      "amount": 180,
+      "paymentMethod": "Cash on Delivery",
+      "paymentStatus": "Pending",
+      "createdAt": "2026-08-12T06:14:03.389Z",
+      "receipt": {
+        "createdAt": "2026-08-12T06:14:03.389Z",
+        "sent": false,
+        "info": "Email sending not configured. Receipt stored in DB.",
+        "sentAt": "2026-08-12T06:14:03.397Z"
+      }
+    }
+  ]
+}
