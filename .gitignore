@@ -3,3 +3,5 @@
 
 # Ignore local VSCode settings
 .vscode/
+
+backend/node_modules/

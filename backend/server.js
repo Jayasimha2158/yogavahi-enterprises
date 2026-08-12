@@ -8,8 +8,16 @@ const app = express();
 const port = process.env.PORT || 4000;
 const adapter = new JSONFile('db.json');
 const db = new Low(adapter);
-await db.read();
-db.data ||= { users: [], products: [], orders: [], contacts: [] };
+// Helper to read DB and ensure collections exist (prevents missing keys from
+// causing runtime errors when db.json lacks a collection).
+const ensureDB = async () => {
+  await db.read();
+  db.data ||= {};
+  db.data.users ||= [];
+  db.data.products ||= [];
+  db.data.orders ||= [];
+  db.data.contacts ||= [];
+};
 
 const sendReceiptEmail = async (email, order) => {
   const receiptText = `Receipt for Yogavahi Order ${order.id}\n` +
@@ -29,11 +37,12 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/api/products', async (req, res) => {
-  await db.read();
+  await ensureDB();
   res.json(db.data.products);
 });
 
 app.post('/api/products', async (req, res) => {
+  await ensureDB();
   const product = { id: nanoid(), ...req.body };
   db.data.products.push(product);
   await db.write();
@@ -41,7 +50,7 @@ app.post('/api/products', async (req, res) => {
 });
 
 app.put('/api/products/:id', async (req, res) => {
-  await db.read();
+  await ensureDB();
   const product = db.data.products.find(p => p.id === req.params.id);
   if (!product) return res.status(404).json({ error: 'Product not found' });
   Object.assign(product, req.body);
@@ -50,7 +59,7 @@ app.put('/api/products/:id', async (req, res) => {
 });
 
 app.delete('/api/products/:id', async (req, res) => {
-  await db.read();
+  await ensureDB();
   db.data.products = db.data.products.filter(p => p.id !== req.params.id);
   await db.write();
   res.status(204).end();
@@ -59,7 +68,7 @@ app.delete('/api/products/:id', async (req, res) => {
 app.post('/api/register', async (req, res) => {
   const { fullName, email, password } = req.body;
   if (!fullName || !email || !password) return res.status(400).json({ error: 'Full name, email, and password are required' });
-  await db.read();
+  await ensureDB();
   const normalizedEmail = email.toLowerCase();
   if (db.data.users.some(u => u.email === normalizedEmail)) {
     return res.status(409).json({ error: 'User already exists' });
@@ -73,7 +82,7 @@ app.post('/api/register', async (req, res) => {
 app.post('/api/login', async (req, res) => {
   const { email, password } = req.body;
   if (!email || !password) return res.status(400).json({ error: 'Email and password required' });
-  await db.read();
+  await ensureDB();
   const normalizedEmail = email.toLowerCase();
   const user = db.data.users.find(u => u.email === normalizedEmail && u.password === password);
   if (!user) return res.status(401).json({ error: 'Invalid credentials' });
@@ -83,7 +92,7 @@ app.post('/api/login', async (req, res) => {
 app.post('/api/orders', async (req, res) => {
   const { userId, items, amount, paymentMethod, paymentStatus } = req.body;
   if (!userId || !items || !amount) return res.status(400).json({ error: 'Missing order details' });
-  await db.read();
+  await ensureDB();
   const user = db.data.users.find(u => u.id === userId);
   if (!user) return res.status(404).json({ error: 'User not found' });
   const order = {
@@ -110,7 +119,7 @@ app.post('/api/orders', async (req, res) => {
 });
 
 app.get('/api/users/:id', async (req, res) => {
-  await db.read();
+  await ensureDB();
   const user = db.data.users.find(u => u.id === req.params.id);
   if (!user) return res.status(404).json({ error: 'User not found' });
   res.json({ id: user.id, fullName: user.fullName, email: user.email, history: user.history });
@@ -119,7 +128,7 @@ app.get('/api/users/:id', async (req, res) => {
 app.post('/api/contact', async (req, res) => {
   const { name, email, message } = req.body;
   if (!name || !email || !message) return res.status(400).json({ error: 'Name, email, and message are required' });
-  await db.read();
+  await ensureDB();
   db.data.contacts.push({ id: nanoid(), name, email, message, createdAt: new Date().toISOString() });
   await db.write();
   res.status(201).json({ success: true });
